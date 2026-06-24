@@ -18,7 +18,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> List[str]:
-        url_string = self.FRONTEND_URL or self.CORS_ORIGINS or "http://localhost:5173,http://127.0.0.1:5173"
+        url_string = self.FRONTEND_URL or self.CORS_ORIGINS or "http://localhost:5173,http://127.0.0.1:5173,https://loadlink-indol.vercel.app"
         return [origin.strip() for origin in url_string.split(",") if origin.strip()]
 
     class Config:
