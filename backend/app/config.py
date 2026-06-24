@@ -18,8 +18,22 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> List[str]:
-        url_string = self.FRONTEND_URL or self.CORS_ORIGINS or "http://localhost:5173,http://127.0.0.1:5173,https://loadlink-indol.vercel.app"
-        return [origin.strip() for origin in url_string.split(",") if origin.strip()]
+        origins = []
+        if self.FRONTEND_URL:
+            origins.extend([o.strip() for o in self.FRONTEND_URL.split(",") if o.strip()])
+        if self.CORS_ORIGINS:
+            origins.extend([o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()])
+        
+        # Always allow standard development and production environments
+        default_origins = [
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "https://loadlink-indol.vercel.app"
+        ]
+        for origin in default_origins:
+            if origin not in origins:
+                origins.append(origin)
+        return origins
 
     class Config:
         env_file = ".env"
